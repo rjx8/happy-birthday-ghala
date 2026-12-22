@@ -345,7 +345,7 @@
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: contain; pointer-events: none;
     /* what is behind stays blurred while she wipes; only when
-       80% of the cover is gone does it come into focus, whole */
+       95% of the cover is gone does it come into focus, whole */
     filter: blur(17px) saturate(1.15);
     transform: scale(1.05);
     transition: filter 1.1s ease, transform 1.1s ease;
@@ -1389,7 +1389,7 @@
            a button takes her on to the picture she wipes clean -->
       <section id="stage-game" aria-label="صفحة اللعبة">
         <section class="game" id="game" aria-label="لعبة صيد البساس">
-          <h2 lang="ar" dir="rtl">لعبة عشانك</h2>
+          <h2 lang="ar" dir="rtl">لعبتي عشانك</h2>
           <p class="how" lang="ar" dir="rtl">صيدي <b>12 بسة</b> قبل ما يخلص الوقت.<br/>إذا فزتِ، هديتك بتجيك</p>
           <div class="hud" aria-hidden="true">
             <span id="score">0/12</span>
@@ -1409,7 +1409,7 @@
       <!-- scratch page: the beach picture covers the card and she
            wipes it away with her finger; behind it are the card
            background and the hidden picture, shown whole once
-           80% of the cover is gone -->
+           95% of the cover is gone -->
       <section id="stage-scratch" aria-label="صفحة الهدية">
         <div class="scratch">
           <p class="how" lang="ar" dir="rtl">امسحي عشان تشوفين هديتك <span class="party" aria-hidden="true">🥳</span></p>
@@ -2750,7 +2750,7 @@
      itself is the cover on the canvas; behind it sit two layers —
      the card's own background and the hidden picture, whole and
      uncropped. Her finger wipes the cover away where it passes,
-     and once 80% of it is gone the rest fades off on its own and
+     and once 95% of it is gone the rest fades off on its own and
      the hidden picture stands complete, with confetti and a meow. */
   var scratchCard = document.getElementById("scratch-card");
   var scratchCanvas = document.getElementById("scratch-canvas");
@@ -2838,7 +2838,7 @@
   }
   /* how much cover is left, measured on a tiny copy of the canvas
      so checking never stutters her finger. The bar under the card
-     fills as she wipes; once 80% of the cover is gone (a fifth
+     fills as she wipes; once 95% of the cover is gone (a twentieth
      or less remaining) the rest fades off by itself, the blur
      behind lifts, and the hidden picture shows complete. */
   var sampleCanvas = document.createElement("canvas");
@@ -2858,8 +2858,8 @@
     var alphaSum = 0, total = sampleCanvas.width * sampleCanvas.height;
     for (var i = 3; i < data.length; i += 4) alphaSum += data[i] / 255;
     var wiped = 1 - alphaSum / total;
-    scratchProgressBar.style.width = Math.min(100, wiped / .8 * 100) + "%";
-    if (wiped >= .8) revealScratch();
+    scratchProgressBar.style.width = Math.min(100, wiped / .95 * 100) + "%";
+    if (wiped >= .95) revealScratch();
   }
   /* one stamp of her finger: the cover comes fully off where it
      lands, softening only at the very edge of the stroke, so what
@@ -2972,7 +2972,7 @@
     if (!scratching || (e && e.pointerId !== undefined && e.pointerId !== scratchPointerId)) return;
     scratchPointerId = null; scratchRect = null;
     /* the spot where her finger lifts gets wiped too, then the
-       80% check runs at once instead of waiting for the throttle */
+       95% check runs at once instead of waiting for the throttle */
     if (e && e.type === "pointerup") scratchAt(e.clientX, e.clientY);
     scratching = false;
     lastScratchPoint = null;
@@ -3079,15 +3079,24 @@
      0.1 seconds, with a blinking cursor and the softest pencil
      ticks under it, the piano stepped back while it writes. */
   /* نص أيمن الشخصي، حرفيًا كما كتبه */
-  var FINAL_MESSAGE = "ممكن يكون هذا اقرا كلام اقدر اكتبه لك\n\n\nبالايام الاخيرة كنت كل يوم ارسل رسالة بالواتس لعلي اشوف صحين بدال الصح بس ماصار ولا شي من اللي توقعته\n\nوالحقيقة اللي صعب اتقبلها بس مصيري اتقبلها انه كل شي بيننا مصيره ينتهي والصراحة للحين مو مقتنع بهذا الشي وما اعرف كيف بقتنع اصلا\n\nوللاسف يوم ميلادك اللي مرة احبه وكنت انتظره كان يصادف هذي الدوامة من التفكير\n\nفكنت قدام خيارين\nاسحب عليه او اهديك شي يعبر عن امتناني لك\n\nالاول لو سويته ماراح اكون مبسوط وراح اندم وانا عارف\n\nوالثاني ما اعرف كيف اسويه اصلا\n\nو قررت اسويه بهذي الطريقة";
+  var FINAL_MESSAGE = "ممكن يكون هذا اخر كلام اقدر اكتبه لك\n\n\nبالايام الاخيرة كنت كل يوم ارسل رسالة بالواتس لعلي اشوف صحين بدال الصح بس ماصار ولا شي من اللي توقعته\n\nوالحقيقة اللي صعب اتقبلها بس مصيري اتقبلها انه كل شي بيننا مصيره ينتهي والصراحة للحين مو مقتنع بهذا الشي وما اعرف كيف بقتنع اصلا\n\nوللاسف يوم ميلادك اللي مرة احبه وكنت انتظره كان يصادف هذي الدوامة من التفكير\n\nفكنت قدام خيارين\nاسحب عليه او اهديك شي يعبر عن امتناني لك\n\nالاول لو سويته ماراح اكون مبسوط وراح اندم وانا عارف\n\nوالثاني ما اعرف كيف اسويه اصلا\n\nو قررت اسويه بهذي الطريقة";
   var finalText = document.getElementById("final-text");
   var backToGiftBtn = document.getElementById("back-to-gift-btn");
-  var typingTimer = null, typingDone = false;
+  var typingTimer = null, typingDone = false, finalTypedOnce = false;
   function pencilTick() {
     tone(1500 + Math.random() * 700, .045, "sine", .008, 0);
   }
   function typeFinalMessage() {
     clearInterval(typingTimer);
+    /* typed letter by letter only the first time she opens it;
+       coming back to it shows the whole message at once */
+    if (finalTypedOnce) {
+      finalText.textContent = FINAL_MESSAGE;
+      typingDone = true;
+      backToGiftBtn.classList.add("show");
+      return;
+    }
+    finalTypedOnce = true;
     typingDone = false;
     backToGiftBtn.classList.remove("show");
     var chars;
@@ -3142,7 +3151,8 @@
     body.classList.remove("scratch-page");
     body.classList.add("final-page");
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    setTimeout(typeFinalMessage, reduced ? 60 : 620);
+    if (finalTypedOnce) typeFinalMessage();
+    else setTimeout(typeFinalMessage, reduced ? 60 : 620);
   });
   backToGiftBtn.addEventListener("click", function () {
     pop();
