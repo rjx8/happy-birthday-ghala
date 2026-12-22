@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<!-- this page is light-only by design: "only light" tells the
+     browser never to force its own dark-mode colours onto it -->
+<meta name="color-scheme" content="only light" />
+<meta name="supported-color-schemes" content="light" />
 <meta name="theme-color" content="#ffd9c2" />
 <link rel="icon" href="data:," />
 <title>For Ghala</title>
@@ -11,8 +14,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Marhey:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
 <style>
+  /* light only, everywhere: the browser must not recolour this
+     page into a forced dark mode — every colour below is the
+     page's own, fixed, and never taken from the system */
+  :root { color-scheme: only light; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
+  html { background-color: #ffd9c2; color: #43302e; }
   body {
     min-height: 100dvh;
     font-family: "Gaegu", "Comic Sans MS", cursive;
