@@ -1218,6 +1218,101 @@
   }
   #timer-bar { transform-origin: left center; transition: transform .1s linear; }
 
+  /* ---------- every page fits the screen she actually has ----------
+     In Instagram's in-app browser the visible height is much
+     shorter than the phone's, and the button under the hearts
+     used to sit below the fold — she had to scroll to find it.
+     So on phones the sizes and gaps below are tied to dvh (the
+     visible height): on a tall screen everything keeps its
+     original size, and as the screen gets shorter the kittens,
+     title, cake, arena and spacing ease down together until
+     the whole page — button included — stands inside one
+     screen, no scrolling. Nothing here changes a colour, a
+     word, a picture or the order of the pages. */
+  .to-game-btn, .to-scratch-btn, .game-btn, .scratch-actions,
+  .cake-next, .intro-next, .back-to-gift {
+    scroll-margin-top: 16px; scroll-margin-bottom: 20px;
+  }
+  @media (max-width: 640px) {
+    /* the card pages: cat, game, scratch, final words */
+    .scene {
+      padding-top: max(clamp(6px, 1.3dvh, 12px), env(safe-area-inset-top, 0px));
+      padding-bottom: clamp(8px, 1.8dvh, 26px);
+    }
+    .win-body {
+      padding-top: clamp(10px, 2dvh, 20px);
+      padding-bottom: clamp(12px, 2.4dvh, 26px);
+    }
+    .chip { padding-top: clamp(5px, 1dvh, 9px); padding-bottom: clamp(5px, 1dvh, 9px); }
+    h1 { font-size: min(clamp(24px, 7.4vw, 34px), 3.8dvh); margin-top: clamp(8px, 1.6dvh, 20px); }
+    #stage-open { margin-top: clamp(2px, .8dvh, 12px); }
+    .party-row { margin-top: clamp(6px, 1.4dvh, 16px); }
+    #cat-small { width: min(248px, 64vw, 29.5dvh); }
+    .love-meter { margin-top: clamp(6px, 1.4dvh, 14px); }
+    .love-meter .lm-label { font-size: min(clamp(24px, 6.4vw, 29px), 3.9dvh); }
+    .love-sticker { width: min(50px, 6.4dvh); height: min(50px, 6.4dvh); }
+    .love-meter .lm-hearts { margin-top: clamp(3px, .8dvh, 6px); }
+    .lm-hearts span img { width: min(36px, 4.6dvh, 9.5vw); }
+    .to-game-btn { margin-top: clamp(10px, 2.2dvh, 24px); }
+
+    /* game page: the arena gives up height first */
+    .win-body.game-page .game { padding-top: clamp(2px, 1dvh, 6px); }
+    .game h2 { font-size: min(29px, 4.4dvh); }
+    .game .how { font-size: min(clamp(22px, 6.4vw, 26px), 3.7dvh); margin-top: clamp(6px, 1.6dvh, 12px); }
+    .hud { margin-top: clamp(8px, 2dvh, 14px); }
+    #arena {
+      height: min(320px, 88vw, 40dvh); min-height: min(250px, 36dvh);
+      margin-top: clamp(8px, 1.8dvh, 12px);
+    }
+    .game-btn, .to-scratch-btn { margin-top: clamp(12px, 2.6dvh, 24px); }
+
+    /* scratch page: card and its buttons stay one screen */
+    .scratch { padding-top: clamp(8px, 2dvh, 16px); }
+    .scratch .how { font-size: min(29px, 6.7vw, 4.2dvh); }
+    .scratch-card { width: min(460px, 100%, 60dvh); margin-top: clamp(10px, 2.4dvh, 18px); }
+    .scratch-progress { width: min(460px, 100%, 60dvh); margin-top: clamp(8px, 1.8dvh, 14px); }
+    .scratch-actions { width: min(460px, 100%, 60dvh); margin-top: clamp(12px, 2.6dvh, 20px); }
+    .final-words-btn { margin-top: clamp(10px, 2.2dvh, 16px); }
+
+    /* final words: the letter itself may run long, but its
+       heading and paper start inside the screen */
+    .final-letter { padding-top: clamp(4px, 1.4dvh, 10px); }
+    .final-letter h2 { font-size: min(32px, 5dvh); margin-top: clamp(6px, 1.8dvh, 14px); }
+    .final-paper {
+      margin-top: clamp(10px, 2.4dvh, 18px); min-height: min(190px, 30dvh);
+      padding-top: clamp(18px, 3.4dvh, 26px); padding-bottom: clamp(20px, 3.8dvh, 30px);
+    }
+    #final-text { font-size: min(clamp(23px, 6.2vw, 27px), 3.9dvh); }
+    .back-to-gift { margin-top: clamp(14px, 3dvh, 22px); }
+
+    /* the intro pages: first, words, cake */
+    #intro {
+      padding-top: max(clamp(14px, 3dvh, 24px), env(safe-area-inset-top, 0px));
+      padding-bottom: calc(clamp(12px, 2.6dvh, 28px) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .intro-eyebrow { margin-bottom: clamp(14px, 3dvh, 24px); }
+    .intro-title { font-size: min(clamp(30px, 10.4vw, 64px), 6dvh); }
+    .intro-hint { margin-top: clamp(20px, 4.5dvh, 36px); }
+    .intro-dots { margin-top: clamp(12px, 2.6dvh, 20px); }
+    .intro-lines {
+      padding-top: clamp(28px, 5dvh, 36px);
+      padding-bottom: clamp(20px, 3.8dvh, 26px);
+    }
+    .miss-main { font-size: min(58px, 10.8vw, 7.5dvh); }
+    .intro-line.ar1 { margin-top: clamp(16px, 3.4dvh, 28px); }
+    .intro-line.duo { margin-top: clamp(10px, 2.2dvh, 18px); }
+    .intro-line.ar2 { margin-top: clamp(14px, 3dvh, 24px); }
+    .intro-line.ar2::before { margin-bottom: clamp(8px, 1.8dvh, 14px); }
+    .intro-next { margin-top: clamp(16px, 3.6dvh, 30px); }
+    .cake-kicker { font-size: min(clamp(30px, 8.6vw, 44px), 5dvh); }
+    .cake-wrap { width: min(302px, 76vw, 37dvh); }
+    .cake-how { font-size: min(clamp(24px, 6.2vw, 29px), 3.8dvh); margin-top: clamp(8px, 1.8dvh, 14px); }
+    #wind-btn { margin-top: clamp(8px, 1.8dvh, 14px); }
+    .blow-dots { margin-top: clamp(8px, 1.8dvh, 14px); }
+    .sixteen { font-size: min(clamp(24px, 6.8vw, 38px), 4.6dvh); margin-top: clamp(6px, 1.4dvh, 10px); }
+    .cake-next { margin-top: clamp(14px, 3dvh, 24px); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ih-ring, .ih-mini, .flame-glow, .cake-next.shown, .ember, .cake-spark, .cake-wrap::before, #wind-btn.blowing svg, .cake-stage.wishing .wish-w, .cake-stage.wishing .cake-wrap, .cake-stage.wishing .cake-shadow, .cake-stage.wishing .cake-how, .cake-stage.wishing #wind-btn, .cake-stage.wishing .blow-dots { animation: none; }
     .cake-wrap, .cake-how, #wind-btn { transition: none; }
@@ -2112,6 +2207,21 @@
     var r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
+  /* a button that appears must be seen appearing: the layout is
+     sized to the visible height so it normally lands inside the
+     screen, but if it still ends up below the fold (a shorter
+     in-app browser than dvh reported, say), the page glides
+     down to it on its own — she never has to scroll hunting */
+  function revealButton(el, delay) {
+    setTimeout(function () {
+      if (!el || el.hidden) return;
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (r.bottom > vh - 6 || r.top < 6) {
+        el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+      }
+    }, delay || 90);
+  }
 
   /* ---------------- interactions ---------------- */
   /* love meter, in order: first four gentle taps fill four hearts,
@@ -2135,6 +2245,7 @@
     if (show && toGameBtn.hidden) {
       toGameBtn.hidden = false;
       toGameBtn.classList.add("show");
+      revealButton(toGameBtn, 90);
     } else if (!show) {
       toGameBtn.hidden = true;
       toGameBtn.classList.remove("show");
@@ -2442,7 +2553,7 @@
       confetti();
       var c = centerOf(introCake); burst(c.x, c.y - 60, 24);
     }, reduced ? 80 : 520);
-    setTimeout(function () { cakeNext.classList.add("shown"); }, reduced ? 200 : 2100);
+    setTimeout(function () { cakeNext.classList.add("shown"); revealButton(cakeNext, 140); }, reduced ? 200 : 2100);
     intro.setAttribute("aria-label",
       "The candles are out. أمنيتك بتتحقق، لأنك صرتِ فتاة الـ16 عامًا. اضغطي هنا.");
   }
@@ -2526,7 +2637,9 @@
     Array.prototype.forEach.call(intro.querySelectorAll(".intro-line"), function (line) {
       line.classList.add("shown");
     });
-    document.getElementById("words-next").classList.add("shown");
+    var wordsNext = document.getElementById("words-next");
+    wordsNext.classList.add("shown");
+    revealButton(wordsNext, 90);
     wordsReady = true;
   }
   function introTap() {
@@ -2717,6 +2830,7 @@
       score + "/" + GOAL;
     gameBtn.textContent = "حاولي مرة ثانية";
     gameBtn.hidden = false;
+    revealButton(gameBtn, 90);
     tone(392, .55, "sine", .045, 0, 329.6); tone(196, .55, "sine", .02, 0, 164.8);
   }
   function winGame() {
@@ -2728,9 +2842,7 @@
     playWin();   /* the rising harp, over the winning meow */
     toScratchBtn.hidden = false;
     toScratchBtn.classList.add("show");
-    setTimeout(function () {
-      toScratchBtn.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-    }, 650);
+    revealButton(toScratchBtn, 120);
   }
   gameBtn.addEventListener("click", function () { pop(); startGame(); });
   /* switching apps mid-game must not drain the clock or pile
@@ -2841,7 +2953,7 @@
     setTimeout(function () {
       scratchActions.hidden = false;
       scratchActions.classList.add("show");
-      scratchActions.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+      revealButton(scratchActions, 90);
     }, reduced ? 60 : 650);
   }
   /* how much cover is left, measured on a tiny copy of the canvas
@@ -3140,6 +3252,7 @@
         setTimeout(function () {
           removeEl(cursor);
           backToGiftBtn.classList.add("show");
+          revealButton(backToGiftBtn, 90);
         }, 1400);
         return;
       }
