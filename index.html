@@ -3114,11 +3114,10 @@
 
   /* ---------------- كلام أخير ----------------
      The last page: her message written live, one letter every
-     0.3 seconds, with a blinking cursor and the softest pencil
+     0.1 seconds, with a blinking cursor and the softest pencil
      ticks under it, the piano stepped back while it writes. */
-  /* رسالة مبدئية مؤقتة — أيمن بيعطي نص الرسالة النهائي بعدين،
-     ويُستبدل النص بين العلامتين فقط */
-  var FINAL_MESSAGE = "كلامي الأخير لسه يُكتب لك يا غلا…\nانتظريه، بيوصلك هنا قريبًا.";
+  /* نص أيمن الشخصي، حرفيًا كما كتبه */
+  var FINAL_MESSAGE = "ممكن يكون هذا اقرا كلام اقدر اكتبه لك\n\n\nبالايام الاخيرة كنت كل يوم ارسل رسالة بالواتس لعلي اشوف صحين بدال الصح بس ماصار ولا شي من اللي توقعته\n\nوالحقيقة اللي صعب اتقبلها بس مصيري اتقبلها انه كل شي بيننا مصيره ينتهي والصراحة للحين مو مقتنع بهذا الشي وما اعرف كيف بقتنع اصلا\n\nوللاسف يوم ميلادك اللي مرة احبه وكنت انتظره كان يصادف هذي الدوامة من التفكير\n\nفكنت قدام خيارين\nاسحب عليه او اهديك شي يعبر عن امتناني لك\n\nالاول لو سويته ماراح اكون مبسوط وراح اندم وانا عارف\n\nوالثاني ما اعرف كيف اسويه اصلا\n\nو قررت اسويه بهذي الطريقة";
   var finalText = document.getElementById("final-text");
   var backToGiftBtn = document.getElementById("back-to-gift-btn");
   var typingTimer = null, typingDone = false;
@@ -3173,7 +3172,7 @@
       if (r.bottom > window.innerHeight - 90) {
         window.scrollBy({ top: r.bottom - window.innerHeight + 130, behavior: "smooth" });
       }
-    }, 300);   /* ٠٫٣ ثانية لكل حرف، كما طلب أيمن */
+    }, 100);   /* ٠٫١ ثانية لكل حرف، كما طلب أيمن */
   }
   document.getElementById("final-words-btn").addEventListener("click", function () {
     pop();
